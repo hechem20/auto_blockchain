@@ -1,0 +1,6 @@
+# Secrets — ne jamais committer
+.env
+!.env.example
+
+# Stores JSON (voitures, users, ventes, paiements)
+data/

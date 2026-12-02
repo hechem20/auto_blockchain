@@ -1,0 +1,24 @@
+# --- Secrets : NE JAMAIS COMMITTER ---
+backend/.env
+*.env.local
+
+# Donnees locales du backend (stores JSON)
+backend/data/
+
+# Dependances
+node_modules/
+
+# Flutter / Dart
+acceuille/.dart_tool/
+acceuille/build/
+acceuille/.flutter-plugins
+acceuille/.flutter-plugins-dependencies
+acceuille/pubspec.lock
+*.iml
+.idea/
+
+# OS / editeurs
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
