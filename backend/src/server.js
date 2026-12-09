@@ -409,20 +409,28 @@ function createApp(config = loadConfig()) {
       return res.status(400).json({ ok: false, error: 'validation_error', message: 'amountHbar doit etre > 0.' });
     }
 
-    // Destinataire : explicite, ou mapping vendeur -> compte Hedera.
+    // Destinataire : explicite, mapping vendeur, wallet enregistre, puis
+    // compte operateur (comportement identique au relayer).
     let recipient = toAccountId ? normalizeAccountId(toAccountId) : null;
     if (!recipient && seller) {
       const mapped = (config.hedera.payoutAccounts || []).find(
         (a) => String(a.ethereumAddress).toLowerCase() === String(seller).toLowerCase(),
       );
       recipient = mapped ? mapped.accountId : null;
+
+      if (!recipient) {
+        const user = userStore.getUser(seller);
+        recipient = user?.wallet ? normalizeAccountId(user.wallet) : null;
+      }
+    }
+    if (!recipient && config.hedera.operatorId) {
+      recipient = normalizeAccountId(config.hedera.operatorId);
     }
     if (!recipient) {
       return res.status(400).json({
         ok: false,
         error: 'validation_error',
-        message:
-          'Destinataire introuvable : envoyez toAccountId (0.0.x) ou configurez HEDERA_PAYOUT_ACCOUNTS.',
+        message: 'Aucun compte Hedera destinataire disponible (operateur non configure).',
       });
     }
 
