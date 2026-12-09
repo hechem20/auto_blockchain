@@ -1,0 +1,48 @@
+{
+  "model": "linear_regression_standardized",
+  "version": "1.0.0",
+  "trainedAt": "2026-12-02",
+  "dataset": {
+    "file": "vehicle_score_dataset.csv",
+    "rows": 500
+  },
+  "features": [
+    "age_years",
+    "mileage_km",
+    "repairs",
+    "owners_minus_1",
+    "accidents"
+  ],
+  "metrics": {
+    "r2": 0.986762,
+    "mae": 1.956305,
+    "rmse": 2.46936
+  },
+  "intercept": 55.46532,
+  "means": [
+    10.238,
+    150419.574,
+    2.17,
+    0.892,
+    0.11
+  ],
+  "stds": [
+    5.9330730655,
+    80631.4817114539,
+    2.43415283,
+    1.1611787115,
+    0.3819685851
+  ],
+  "coefficients": [
+    -14.9956819447,
+    -5.1708770594,
+    -7.0398434119,
+    -2.2363875153,
+    -2.3343044705
+  ],
+  "scoreRange": {
+    "min": 3.0,
+    "max": 100.0,
+    "mean": 55.4653
+  }
+}
